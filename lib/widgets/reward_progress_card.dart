@@ -25,9 +25,9 @@ class RewardProgressCard extends StatefulWidget {
   static const int milestoneCount = 3;
 
   static const List<String> milestoneImages = [
-    AppAssets.butterCroissant,
-    AppAssets.chocolateChipCookie,
-    AppAssets.juanValdezCoffee,
+    AppAssets.stayPastry,
+    AppAssets.stayIcedCoffee,
+    AppAssets.stayHotCoffee,
   ];
 
   @override
@@ -265,9 +265,9 @@ class _RewardProgressCardState extends State<RewardProgressCard>
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
             color: _goalReached
-                ? const Color(0xFFFFF5EC)
+                ? AppColors.pastelCream
                 : (_nearGoal
-                    ? const Color(0xFFFFE8F2)
+                    ? AppColors.pastelPink
                     : AppColors.rewardsSection),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(

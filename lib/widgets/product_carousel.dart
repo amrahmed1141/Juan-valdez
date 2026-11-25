@@ -13,15 +13,15 @@ import 'product_card.dart';
 
 /// Center-focused horizontal product carousel.
 ///
-/// Swipe browses collapsed juan_valdez only (both directions).
+/// Swipe browses collapsed products only (both directions).
 /// Expand happens only on an intentional tap/click — never from scrolling.
 class ProductCarousel extends StatefulWidget {
   const ProductCarousel({
     super.key,
-    required this.juan_valdez,
+    required this.products,
   });
 
-  final List<ProductModel> juan_valdez;
+  final List<ProductModel> products;
 
   @override
   State<ProductCarousel> createState() => _ProductCarouselState();
@@ -45,10 +45,10 @@ class _ProductCarouselState extends State<ProductCarousel> {
   @override
   void didUpdateWidget(covariant ProductCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.juan_valdez != widget.juan_valdez &&
-        widget.juan_valdez.isNotEmpty &&
+    if (oldWidget.products != widget.products &&
+        widget.products.isNotEmpty &&
         _controller.hasClients) {
-      final max = widget.juan_valdez.length - 1;
+      final max = widget.products.length - 1;
       if (_page > max) _controller.jumpToPage(max);
     }
   }
@@ -89,7 +89,7 @@ class _ProductCarouselState extends State<ProductCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.juan_valdez.isEmpty) return const SizedBox.shrink();
+    if (widget.products.isEmpty) return const SizedBox.shrink();
 
     final width = MediaQuery.sizeOf(context).width;
     final height = width >= 700 ? 380.0 : 340.0;
@@ -129,9 +129,9 @@ class _ProductCarouselState extends State<ProductCarousel> {
                   physics: const BouncingScrollPhysics(
                     parent: PageScrollPhysics(),
                   ),
-                  itemCount: widget.juan_valdez.length,
+                  itemCount: widget.products.length,
                   itemBuilder: (context, index) {
-                    final product = widget.juan_valdez[index];
+                    final product = widget.products[index];
                     final baseScale = _focusScale(index);
                     final baseOpacity = _focusOpacity(index);
                     final isExpanded = homeState.isExpanded(product.id);
@@ -178,7 +178,7 @@ class _ProductCarouselState extends State<ProductCarousel> {
                                 AppRoutes.details,
                                 arguments: ProductDetailsArgs.fromSection(
                                   product: product,
-                                  products: widget.juan_valdez,
+                                  products: widget.products,
                                   sectionTitle: AppStrings.whatAreYouCraving,
                                   heroTag: carouselHeroTag,
                                 ),

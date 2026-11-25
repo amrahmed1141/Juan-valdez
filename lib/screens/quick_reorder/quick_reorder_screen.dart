@@ -533,10 +533,10 @@ class _UsualOrderCard extends StatelessWidget {
                       ? const [
                           AppColors.pastelCream,
                           AppColors.white,
-                          Color(0xFFFFF8F2),
+                          AppColors.cream,
                         ]
                       : const [
-                          Color(0xFFFFF0F6),
+                          AppColors.pastelPink,
                           AppColors.white,
                           AppColors.pastelPeach,
                         ],
@@ -549,13 +549,13 @@ class _UsualOrderCard extends StatelessWidget {
                 ),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x142D2926),
+                    color: Color(0x1434110A),
                     blurRadius: 32,
                     offset: Offset(0, 14),
                     spreadRadius: -4,
                   ),
                   BoxShadow(
-                    color: Color(0x0ADA1884),
+                    color: Color(0x0D490C0B),
                     blurRadius: 24,
                     offset: Offset(0, 8),
                     spreadRadius: -6,
@@ -583,7 +583,7 @@ class _UsualOrderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '2 Glazed Juan Valdez',
+                      'Latte',
                       style: GoogleFonts.nunito(
                         fontSize: isWide ? 17 : 15,
                         fontWeight: FontWeight.w700,
@@ -592,7 +592,7 @@ class _UsualOrderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Iced Latte',
+                      'Berry Custard Danish',
                       style: GoogleFonts.nunito(
                         fontSize: isWide ? 17 : 15,
                         fontWeight: FontWeight.w600,

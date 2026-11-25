@@ -45,7 +45,7 @@ class OnboardingScreen extends StatelessWidget {
                     ),
                     padding: const EdgeInsets.all(10),
                     child: Image.asset(
-                      AppAssets.logo,
+                      AppAssets.logoHouse,
                       fit: BoxFit.contain,
                     ),
                   ),

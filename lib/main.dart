@@ -10,11 +10,11 @@ import 'cubits/order/order_cubit.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const JuanValdezApp());
+  runApp(const StayApp());
 }
 
-class JuanValdezApp extends StatelessWidget {
-  const JuanValdezApp({super.key});
+class StayApp extends StatelessWidget {
+  const StayApp({super.key});
 
   @override
   Widget build(BuildContext context) {

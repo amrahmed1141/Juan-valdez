@@ -235,7 +235,7 @@ class _StoreMiniMapState extends State<StoreMiniMap>
                   fallbackUrl:
                       'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
                   subdomains: const ['a', 'b', 'c', 'd'],
-                  userAgentPackageName: 'com.example.juan_valdez',
+                  userAgentPackageName: 'com.example.stay',
                 ),
                 MarkerLayer(markers: _buildMarkers()),
               ],
@@ -336,13 +336,13 @@ class _SoftMapVeilState extends State<_SoftMapVeil>
               end: Alignment.bottomRight,
               colors: [
                 Color.lerp(
-                  const Color(0xFFF3F6F8),
-                  const Color(0xFFFFF0F6),
+                  AppColors.cream,
+                  AppColors.pastelCream,
                   t,
                 )!,
                 Color.lerp(
-                  const Color(0xFFE8EEF2),
-                  const Color(0xFFFFE8D6),
+                  AppColors.backgroundAlt,
+                  AppColors.pastelPeach,
                   t,
                 )!,
               ],

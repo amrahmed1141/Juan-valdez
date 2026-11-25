@@ -153,14 +153,14 @@ class _DunkinCard extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color(0xFF2D2926),
-                Color(0xFF4A2C3A),
-                Color(0xFFDA1884),
+                AppColors.dark,
+                AppColors.brandSecondary,
+                AppColors.brandPrimary,
               ],
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primaryPink.withValues(alpha: 0.28),
+                color: AppColors.brandPrimary.withValues(alpha: 0.28),
                 blurRadius: 22,
                 offset: const Offset(0, 10),
               ),
@@ -176,7 +176,7 @@ class _DunkinCard extends StatelessWidget {
                     style: GoogleFonts.nunito(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.orange,
+                      color: AppColors.cream,
                       letterSpacing: 1.2,
                     ),
                   ),
@@ -227,7 +227,7 @@ class _DunkinCard extends StatelessWidget {
                   value: progress,
                   minHeight: 6,
                   backgroundColor: Colors.white.withValues(alpha: 0.2),
-                  valueColor: const AlwaysStoppedAnimation(AppColors.orange),
+                  valueColor: const AlwaysStoppedAnimation(AppColors.cream),
                 ),
               ),
               const SizedBox(height: 8),
@@ -339,21 +339,21 @@ class _OrdersSection extends StatelessWidget {
 
   static const _orders = <_OrderPreview>[
     _OrderPreview(
-      title: '2 Glazed · Iced Latte',
-      subtitle: 'Yesterday · Pickup',
-      price: '145 EGP',
+      title: 'Latte · Berry Custard Danish',
+      subtitle: 'Yesterday · Dine in',
+      price: '295 EGP',
       status: 'Completed',
     ),
     _OrderPreview(
-      title: 'Strawberry Frappe · Cold Foam',
+      title: 'Strawberry Cream Matcha · Iced Latte',
       subtitle: 'Mon · Dine in',
-      price: '98 EGP',
+      price: '410 EGP',
       status: 'Completed',
     ),
     _OrderPreview(
-      title: 'Breakfast Sandwich',
-      subtitle: 'Last week · Pickup',
-      price: '120 EGP',
+      title: 'Clouded Americano',
+      subtitle: 'Last week · Dine in',
+      price: '170 EGP',
       status: 'Completed',
     ),
   ];

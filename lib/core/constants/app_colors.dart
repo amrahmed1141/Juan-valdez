@@ -1,55 +1,58 @@
 import 'package:flutter/material.dart';
 
-/// Juan Valdez Café brand palette (aligned with juanvaldez.eg / cup identity).
+/// Stay Café brand palette.
 abstract final class AppColors {
-  // Core brand
-  static const Color brandRed = Color(0xFF7A1E2B);
-  static const Color brandGold = Color(0xFFC6A15B);
-  static const Color cream = Color(0xFFF8F4EF);
-  static const Color dark = Color(0xFF2A1816);
+  // Core brand colors
+  static const Color brandPrimary = Color(0xFF490C0B);
+  static const Color brandSecondary = Color(0xFF5A2620);
+  static const Color cream = Color(0xFFEEE5D6);
+  static const Color taupe = Color(0xFF938572);
+  static const Color dark = Color(0xFF34110A);
   static const Color white = Color(0xFFFFFFFF);
 
-  /// Legacy aliases so existing widgets keep compiling during rebrand.
-  static const Color primaryPink = brandRed;
-  static const Color orange = brandRed;
-  static const Color accent = brandRed;
-  static const Color badgeOrange = brandGold;
+  /// Semantic aliases mapped to Stay palette.
+  static const Color brandRed = brandPrimary;
+  static const Color brandGold = brandSecondary;
+  static const Color primaryPink = brandPrimary;
+  static const Color orange = brandSecondary;
+  static const Color accent = brandPrimary;
+  static const Color badgeOrange = brandSecondary;
 
   static const Color background = cream;
-  static const Color backgroundAlt = Color(0xFFF3EBE3);
+  static const Color backgroundAlt = Color(0xFFE7DDD0);
   static const Color card = white;
-  static const Color accentSoft = Color(0xFFD4A0A8);
+  static const Color accentSoft = Color(0xFFB59F8E);
   static const Color textPrimary = dark;
-  static const Color textSecondary = Color(0xFF8A7A74);
-  static const Color divider = Color(0xFFE8E0D8);
-  static const Color navInactive = Color(0xFFB0A49C);
-  static const Color shadow = Color(0x1A2A1816);
-  static const Color searchBorder = Color(0xFFE0D8D0);
-  static const Color progressTrack = Color(0xFFE8E0D8);
+  static const Color textSecondary = taupe;
+  static const Color divider = Color(0xFFDDD2C2);
+  static const Color navInactive = taupe;
+  static const Color shadow = Color(0x1A34110A);
+  static const Color searchBorder = Color(0xFFDAD0C0);
+  static const Color progressTrack = Color(0xFFDDD2C2);
   static const Color offerGreen = Color(0xFFC6F54F);
 
-  /// Soft section washes
-  static const Color exploreSection = Color(0xFFF3EDE4);
-  static const Color trendingSection = Color(0xFFF5E8EA);
-  static const Color rewardsSection = Color(0xFFF8EEE8);
+  /// Soft section washes derived from Stay cream & taupe
+  static const Color exploreSection = Color(0xFFE6DCCB);
+  static const Color trendingSection = Color(0xFFE8DED0);
+  static const Color rewardsSection = Color(0xFFF6EFE5);
 
-  // Soft product backdrops
-  static const Color pastelTeal = Color(0xFFB8E8E0);
-  static const Color pastelPink = Color(0xFFFFD6E5);
-  static const Color pastelYellow = Color(0xFFFFF0C2);
-  static const Color pastelMint = Color(0xFFD4F5D4);
-  static const Color pastelLavender = Color(0xFFE8D5F5);
-  static const Color pastelPeach = Color(0xFFFFE0CC);
-  static const Color pastelBlue = Color(0xFFD0E8FF);
-  static const Color pastelCream = Color(0xFFFFF5E6);
+  // Soft warm product backdrops harmonized with Stay palette
+  static const Color pastelTeal = Color(0xFFE3D8C8);
+  static const Color pastelPink = Color(0xFFE8D5CF);
+  static const Color pastelYellow = Color(0xFFEDE2D0);
+  static const Color pastelMint = Color(0xFFE6DDD0);
+  static const Color pastelLavender = Color(0xFFE5D7CE);
+  static const Color pastelPeach = Color(0xFFEADCD0);
+  static const Color pastelBlue = Color(0xFFE5DDD4);
+  static const Color pastelCream = Color(0xFFF4EDE1);
 
-  static const Color storyBorderInactive = Color(0xFFE8C4D0);
+  static const Color storyBorderInactive = Color(0xFFCBBBA8);
 
   static const LinearGradient primaryPinkGradient = LinearGradient(
     colors: [
-      Color(0xFF7A1E2B),
-      Color(0xFF9A2E3D),
-      Color(0xFFD4A0A8),
+      Color(0xFF490C0B),
+      Color(0xFF5A2620),
+      Color(0xFF938572),
     ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -57,8 +60,8 @@ abstract final class AppColors {
 
   static const LinearGradient brandGradient = LinearGradient(
     colors: [
-      Color(0xFF7A1E2B),
-      Color(0xFFC6A15B),
+      Color(0xFF490C0B),
+      Color(0xFF5A2620),
     ],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
@@ -66,9 +69,9 @@ abstract final class AppColors {
 
   static const LinearGradient splashGradient = LinearGradient(
     colors: [
-      Color(0xFF7A1E2B),
-      Color(0xFF5C1520),
-      Color(0xFF7A1E2B),
+      Color(0xFF5A2620),
+      Color(0xFF490C0B),
+      Color(0xFF34110A),
     ],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

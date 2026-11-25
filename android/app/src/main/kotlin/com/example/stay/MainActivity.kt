@@ -1,4 +1,4 @@
-package com.example.juan_valdez
+package com.example.stay
 
 import io.flutter.embedding.android.FlutterActivity
 

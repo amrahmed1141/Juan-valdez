@@ -246,7 +246,7 @@ class _UsualCardBody extends StatelessWidget {
               colors: [
                 AppColors.pastelCream,
                 AppColors.white,
-                Color(0xFFFFF8F2),
+                AppColors.cream,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -257,13 +257,13 @@ class _UsualCardBody extends StatelessWidget {
             ),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x142D2926),
+                color: Color(0x1434110A),
                 blurRadius: 28,
                 offset: Offset(0, 12),
                 spreadRadius: -4,
               ),
               BoxShadow(
-                color: Color(0x147A1E2B),
+                color: Color(0x14490C0B),
                 blurRadius: 20,
                 offset: Offset(0, 6),
                 spreadRadius: -6,

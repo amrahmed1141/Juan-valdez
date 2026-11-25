@@ -37,33 +37,33 @@ class _CravingSectionState extends State<CravingSection> {
   static const List<({String imagePath, String label, String category})>
       _menuItems = [
     (
-      imagePath: AppAssets.butterCroissant,
-      label: 'CROISSANT',
+      imagePath: AppAssets.stayPastry,
+      label: 'PASTRY',
       category: AppStrings.categoryCroissant,
     ),
     (
-      imagePath: AppAssets.chocolateChipCookie,
-      label: 'COOKIES',
-      category: AppStrings.categoryCookies,
-    ),
-    (
-      imagePath: AppAssets.juanValdezCoffee,
+      imagePath: AppAssets.stayHotCoffee,
       label: 'COFFEE',
       category: AppStrings.categoryCoffee,
     ),
     (
-      imagePath: AppAssets.strawberryFrappe,
+      imagePath: AppAssets.stayIcedCoffee,
       label: 'COLD',
       category: AppStrings.categoryIced,
     ),
     (
-      imagePath: AppAssets.menuChipBreakfast,
-      label: 'FOOD',
+      imagePath: AppAssets.stayHotCoffee,
+      label: 'TEA',
       category: AppStrings.categoryFood,
     ),
     (
-      imagePath: AppAssets.nutellaCookie,
-      label: 'DESSERTS',
+      imagePath: AppAssets.stayIcedCoffee,
+      label: 'SIGNATURE',
+      category: AppStrings.categorySignature,
+    ),
+    (
+      imagePath: AppAssets.stayPastry,
+      label: 'BAKERY',
       category: AppStrings.categoryDesserts,
     ),
   ];
@@ -116,7 +116,6 @@ class _CravingSectionState extends State<CravingSection> {
       case AppStrings.categoryCoffee:
       case AppStrings.exploreHotDrinks:
         return AppColors.pastelPeach;
-      case AppStrings.categoryBreakfast:
       case AppStrings.categoryFood:
       case AppStrings.exploreCombos:
         return AppColors.pastelCream;
@@ -127,10 +126,9 @@ class _CravingSectionState extends State<CravingSection> {
       case AppStrings.categoryCroissant:
       case AppStrings.exploreCroissant:
         return AppColors.pastelYellow;
-      case AppStrings.categoryCookies:
+      case AppStrings.categoryDesserts:
       case AppStrings.exploreCookies:
         return AppColors.pastelPeach;
-      case AppStrings.categoryDesserts:
       case AppStrings.categorySignature:
       case AppStrings.exploreSignature:
       default:
@@ -150,7 +148,7 @@ class _CravingSectionState extends State<CravingSection> {
 
   @override
   Widget build(BuildContext context) {
-    final juan_valdez = widget.state.filteredProducts;
+    final products = widget.state.filteredProducts;
     final selectedMenuIndex = _indexForCategory(widget.state.selectedCategory);
 
     return Column(
@@ -192,7 +190,7 @@ class _CravingSectionState extends State<CravingSection> {
           child: widget.state.showFullMenu
               ? Padding(
                   padding: const EdgeInsets.only(top: 12),
-                  child: juan_valdez.isEmpty
+                  child: products.isEmpty
                       ? const _CravingEmpty()
                       : AnimatedSwitcher(
                           duration: const Duration(milliseconds: 340),
@@ -225,7 +223,7 @@ class _CravingSectionState extends State<CravingSection> {
                           },
                           child: _CravingCarousel(
                             key: ValueKey(widget.state.selectedCategory),
-                            juan_valdez: juan_valdez,
+                            products: products,
                             washColor: _washForCategory(
                               widget.state.selectedCategory,
                             ),
@@ -238,7 +236,7 @@ class _CravingSectionState extends State<CravingSection> {
                                 AppRoutes.details,
                                 arguments: ProductDetailsArgs.fromSection(
                                   product: product,
-                                  products: juan_valdez,
+                                  products: products,
                                   sectionTitle:
                                       widget.state.selectedCategory.toUpperCase(),
                                   heroTag: tag,
@@ -371,11 +369,11 @@ class _SlidingMenuChipsState extends State<_SlidingMenuChips> {
                   decoration: BoxDecoration(
                     color: AppColors.primaryPink,
                     borderRadius: BorderRadius.circular(24),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
-                        color: Color(0x33DA1884),
+                        color: AppColors.brandPrimary.withValues(alpha: 0.22),
                         blurRadius: 12,
-                        offset: Offset(0, 4),
+                        offset: const Offset(0, 4),
                       ),
                     ],
                   ),
@@ -540,14 +538,14 @@ class _MenuChipState extends State<_MenuChip>
 class _CravingCarousel extends StatefulWidget {
   const _CravingCarousel({
     super.key,
-    required this.juan_valdez,
+    required this.products,
     required this.washColor,
     required this.heroScope,
     required this.onAdd,
     required this.onOpenDetails,
   });
 
-  final List<ProductModel> juan_valdez;
+  final List<ProductModel> products;
   final Color washColor;
   final String heroScope;
   final ValueChanged<ProductModel> onAdd;
@@ -594,7 +592,7 @@ class _CravingCarouselState extends State<_CravingCarousel> {
         ),
         clipBehavior: Clip.none,
         padding: const EdgeInsets.only(right: 4, top: 4, bottom: 8),
-        itemCount: widget.juan_valdez.length,
+        itemCount: widget.products.length,
         itemExtent: itemExtent,
         itemBuilder: (context, index) {
           // Soft scale/fade driven by scroll — no AnimatedScale fighting the gesture.
@@ -611,12 +609,12 @@ class _CravingCarouselState extends State<_CravingCarousel> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: _CravingCard(
-                product: widget.juan_valdez[index],
+                product: widget.products[index],
                 washColor: widget.washColor,
                 heroTag:
-                    'hero_${widget.heroScope}_${widget.juan_valdez[index].id}',
-                onAdd: () => widget.onAdd(widget.juan_valdez[index]),
-                onOpen: () => widget.onOpenDetails(widget.juan_valdez[index]),
+                    'hero_${widget.heroScope}_${widget.products[index].id}',
+                onAdd: () => widget.onAdd(widget.products[index]),
+                onOpen: () => widget.onOpenDetails(widget.products[index]),
               ),
             ),
           );
@@ -752,7 +750,7 @@ class _CravingCard extends StatelessWidget {
                 color: AppColors.primaryPink,
                 shape: const CircleBorder(),
                 elevation: 2,
-                shadowColor: const Color(0x44DA1884),
+                shadowColor: AppColors.brandPrimary.withValues(alpha: 0.28),
                 child: InkWell(
                   customBorder: const CircleBorder(),
                   onTap: onAdd,

@@ -1,78 +1,77 @@
 abstract final class AppAssets {
   static const String logo = 'assets/images/logo.png';
+  static const String logoHouse = 'assets/images/logo_house.png';
   static const String dunkinLogo = logo;
   static const String logoBrand = logo;
-  static const String heroBrand = 'assets/images/juan_valdez_coffee.png';
 
-  static const String strawberryFrappe = 'assets/images/strawberry_frappe.png';
-  static const String blueberryBlend = 'assets/images/blueberry_blend.png';
-  static const String signatureCream = 'assets/images/signature_cream.png';
-  static const String juanValdezCoffee = 'assets/images/juan_valdez_coffee.png';
+  // Stay products: 1 = hot cup, 2 = iced cup, 3 = berry pastry
+  static const String stayHotCoffee = 'assets/images/stay_hot_coffee.png';
+  static const String stayIcedCoffee = 'assets/images/stay_iced_coffee.png';
+  static const String stayPastry = 'assets/images/stay_pastry.png';
+
+  static const String heroBrand = stayHotCoffee;
+
+  static const String strawberryFrappe = stayIcedCoffee;
+  static const String blueberryBlend = stayIcedCoffee;
+  static const String signatureCream = stayHotCoffee;
 
   static const String cartBag = 'assets/images/bag.png';
-  static const String productCupid = strawberryFrappe;
-  static const String productPink = signatureCream;
-  static const String productMango = blueberryBlend;
-  static const String productLemonade = juanValdezCoffee;
-  static const String productChocolate = signatureCream;
-  static const String productStrawberry = strawberryFrappe;
-  static const String productBlueberry = blueberryBlend;
-  static const String productGlazed = juanValdezCoffee;
+  static const String productCupid = stayIcedCoffee;
+  static const String productPink = stayHotCoffee;
+  static const String productMango = stayIcedCoffee;
+  static const String productLemonade = stayHotCoffee;
+  static const String productChocolate = stayHotCoffee;
+  static const String productStrawberry = stayIcedCoffee;
+  static const String productBlueberry = stayIcedCoffee;
+  static const String productGlazed = stayPastry;
 
-  static const String icedLatte = 'assets/images/iced_latte.png';
-  static const String icedSpanishLatte = 'assets/images/iced_spanish_latte.png';
-  static const String icedColdFoam = 'assets/images/iced_cold_foam.png';
-  static const String icedMatchaLatte = 'assets/images/iced_matcha_latte.png';
-  static const String foamIcedLatte = 'assets/menuchip/foam_iced_latte.png';
+  static const String icedLatte = stayIcedCoffee;
+  static const String icedSpanishLatte = stayIcedCoffee;
+  static const String icedColdFoam = stayIcedCoffee;
+  static const String icedMatchaLatte = stayIcedCoffee;
+  static const String foamIcedLatte = stayIcedCoffee;
 
-  // Cookies
-  static const String chocolateChipCookie =
-      'assets/cookies/chocolate_chip_cookie.png';
-  static const String nutellaCookie = 'assets/cookies/nutella_cookie.png';
-  static const String pistachioCookie = 'assets/cookies/pistachio_cookie.png';
+  // Pastries / Bakery (mapped to Product 3)
+  static const String chocolateChipCookie = stayPastry;
+  static const String nutellaCookie = stayPastry;
+  static const String pistachioCookie = stayPastry;
 
-  // Croissants
-  static const String butterCroissant =
-      'assets/croissant/butter_croissant.png';
-  static const String raspberryCroissant =
-      'assets/croissant/raspberry_croissant.png';
-  static const String chocolateCroissant =
-      'assets/croissant/chocolate_croissant.png';
+  static const String butterCroissant = stayPastry;
+  static const String raspberryCroissant = stayPastry;
+  static const String chocolateCroissant = stayPastry;
 
-  static const String menuChipCoffee = 'assets/menuchip/coffee.png';
-  static const String menuChipSignature = 'assets/menuchip/signature.png';
-  static const String menuChipBreakfast = 'assets/menuchip/breakfast.png';
-  static const String menuChipIced = 'assets/menuchip/foam_iced_latte.png';
+  static const String menuChipCoffee = stayHotCoffee;
+  static const String menuChipSignature = stayHotCoffee;
+  static const String menuChipBreakfast = stayPastry;
+  static const String menuChipIced = stayIcedCoffee;
 
-  static const String categorySignature = logo;
-  static const String categoryCookies = chocolateChipCookie;
-  static const String categoryCroissant = butterCroissant;
-  static const String categorySnacks = 'assets/icons/snack.png';
-  static const String categoryCoffee = 'assets/menuchip/coffee.png';
-  static const String categoryBreakfast = 'assets/menuchip/breakfast.png';
-  static const String categoryIced = 'assets/menuchip/foam_iced_latte.png';
-  static const String categoryFood = 'assets/menuchip/breakfast.png';
-  static const String categoryDesserts = nutellaCookie;
+  static const String categorySignature = logoHouse;
+  static const String categoryCookies = stayPastry;
+  static const String categoryCroissant = stayPastry;
+  static const String categorySnacks = stayPastry;
+  static const String categoryCoffee = stayHotCoffee;
+  static const String categoryBreakfast = stayPastry;
+  static const String categoryIced = stayIcedCoffee;
+  static const String categoryFood = stayPastry;
+  static const String categoryDesserts = stayPastry;
 
   static const String iconKcal = 'assets/icons/kcal.png';
   static const String iconCoin = 'assets/icons/coin (1).png';
 
-  static const String exploreSpecialOffers =
-      'assets/images/explore/special_offers.png';
-  static const String exploreCombos = 'assets/images/explore/combos.jpg';
-  static const String exploreSignature =
-      'assets/images/explore/signature.png';
-  static const String exploreHotDrinks = 'assets/images/explore/hot_drinks.jpg';
-  static const String exploreIcedDrinks =
-      'assets/images/explore/iced_drinks.jpg';
-  static const String exploreFrozenDrinks =
-      'assets/images/explore/frozen_drinks.png';
+  static const String exploreSpecialOffers = stayPastry;
+  static const String exploreCombos = stayPastry;
+  static const String exploreSignature = stayHotCoffee;
+  static const String exploreHotDrinks = stayHotCoffee;
+  static const String exploreIcedDrinks = stayIcedCoffee;
+  static const String exploreFrozenDrinks = stayIcedCoffee;
 
   static const Map<String, String> categoryIcons = {
     'Coffee': categoryCoffee,
     'Cold': categoryIced,
-    'Signature': categoryCoffee,
-    'Juan Valdez': categorySignature,
+    'Tea': stayHotCoffee,
+    'Pastry': stayPastry,
+    'Signature': categorySignature,
+    'Stay': categorySignature,
     'Cookies': categoryCookies,
     'Croissant': categoryCroissant,
     'Food': categoryFood,

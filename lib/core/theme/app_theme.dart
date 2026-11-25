@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 
-/// Juan Valdez Material theme — warm cream, café red accents.
+/// Stay Material theme — warm cream (#EEE5D6), deep espresso (#34110A), and Stay brown/burgundy accents.
 abstract final class AppTheme {
   static TextStyle get brandTitle => GoogleFonts.nunito(
         fontSize: 28,

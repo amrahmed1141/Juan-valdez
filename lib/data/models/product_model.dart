@@ -8,7 +8,7 @@ class ProductModel {
     required this.price,
     required this.imagePath,
     required this.pastelColor,
-    this.category = 'Juan Valdez',
+    this.category = 'Stay',
     this.highlight,
     this.isFavorite = false,
   });

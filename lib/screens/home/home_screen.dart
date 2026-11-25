@@ -254,8 +254,10 @@ class _HomeHeader extends StatelessWidget {
                 ),
                 child: Image.asset(
                   AppAssets.logo,
-                  height: 22,
+                  height: 24,
                   fit: BoxFit.contain,
+                  color: AppColors.cream,
+                  colorBlendMode: BlendMode.srcIn,
                   errorBuilder: (_, __, ___) => Text(
                     AppStrings.appName,
                     style: GoogleFonts.nunito(

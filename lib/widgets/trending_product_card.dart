@@ -128,7 +128,7 @@ class _TrendingProductCardState extends State<TrendingProductCard>
                       colors: [
                         AppColors.pastelCream,
                         AppColors.white,
-                        Color(0xFFFFF8F2),
+                        AppColors.cream,
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -139,13 +139,13 @@ class _TrendingProductCardState extends State<TrendingProductCard>
                     ),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x142D2926),
+                        color: Color(0x1434110A),
                         blurRadius: 22,
                         offset: Offset(0, 10),
                         spreadRadius: -4,
                       ),
                       BoxShadow(
-                        color: Color(0x0ADA1884),
+                        color: Color(0x0D490C0B),
                         blurRadius: 16,
                         offset: Offset(0, 4),
                         spreadRadius: -6,

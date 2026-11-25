@@ -1,6 +1,6 @@
-# Juan Valdez
+# stay
 
-A modern café ordering Flutter app for **Juan Valdez** — browse the menu, check in, and track your dine-in visit.
+A modern café ordering Flutter app for **stay** — browse the menu, check in, and track your dine-in visit.
 
 ## Features
 

@@ -1,31 +1,31 @@
 abstract final class AppStrings {
-  static const String appName = 'Juan Valdez';
-  static const String brandTagline = 'Dine in · Track your visit';
+  static const String appName = 'stay';
+  static const String brandTagline = 'For another cup · Dine in & track';
   static const String onboardingSubtitle =
-      'Scan the café QR, follow your visit live, and enjoy 100% Colombian coffee.';
+      'Scan the café QR, follow your visit live, and stay for another cup.';
   static const String explore = 'EXPLORE';
   static const String homeSubtitle =
-      'Dine in at Juan Valdez — browse the menu and track your visit.';
+      'Dine in at Stay — browse the menu and track your visit.';
   static const String categorySignature = 'Signature';
-  static const String categoryCookies = 'Cookies';
-  static const String categoryCroissant = 'Croissant';
-  static const String categoryFood = 'Food';
-  static const String categoryDesserts = 'Desserts';
-  static const String categorySnacks = 'Snacks';
+  static const String categoryCookies = 'Bakery';
+  static const String categoryCroissant = 'Pastry';
+  static const String categoryFood = 'Tea';
+  static const String categoryDesserts = 'Bakery';
+  static const String categorySnacks = 'Pastry';
   static const String categoryCoffee = 'Coffee';
-  static const String categoryBreakfast = 'Breakfast';
+  static const String categoryBreakfast = 'Tea';
   static const String categoryIced = 'Cold';
 
   static const String exploreSpecialOffers = 'SPECIAL OFFERS';
-  static const String exploreCombos = 'COMBOS';
+  static const String exploreCombos = 'TEA & INFUSIONS';
   static const String exploreSignature = 'SIGNATURE';
   static const String exploreHotDrinks = 'HOT DRINKS';
-  static const String exploreIcedDrinks = 'COLD DRINKS';
-  static const String exploreFrozenDrinks = 'FROZEN DRINKS';
-  static const String exploreCroissant = 'CROISSANT';
-  static const String exploreCookies = 'COOKIES';
+  static const String exploreIcedDrinks = 'ICED DRINKS';
+  static const String exploreFrozenDrinks = 'CUBES & BLENDED';
+  static const String exploreCroissant = 'PASTRY';
+  static const String exploreCookies = 'BAKERY';
   static const String order = 'Visit';
-  static const String sense = 'Sense';
+  static const String sense = 'Stay';
   static const String addToCart = 'VIEW MENU';
   static const String viewDetails = 'View Details';
   static const String myCart = 'My Visit';
@@ -47,10 +47,10 @@ abstract final class AppStrings {
   static const String menuBrowseHint = 'Menu · browse only';
 
   // Home
-  static const String homeGreeting = 'Buenos días 👋';
+  static const String homeGreeting = 'Good morning 👋';
   static const String homeSearchHint = 'What are you craving today?';
   static const String pickedForYou = 'PICKED FOR YOU ✨';
-  static const String pickedForYouHint = 'Fresh from the bakery case';
+  static const String pickedForYouHint = 'Stay signature · fresh today';
   static const String asYourUsual = 'AS YOUR USUAL';
   static const String asYourUsualHint = 'Your go-to · last visit';
   static const String usualChip = 'USUAL';
@@ -63,8 +63,8 @@ abstract final class AppStrings {
   static const String usualActiveVisit =
       'You already have an active visit — finish it first.';
   static const String trendingNow = 'TRENDING NOW 🔥';
-  static const String trendingHint = 'Croissants, cookies & café favourites';
-  static const String dunkinRewards = 'JUAN VALDEZ REWARDS ☕';
+  static const String trendingHint = 'Signature cups, matcha & fresh pastry';
+  static const String dunkinRewards = 'STAY REWARDS ☕';
   static const String viewRewards = 'VIEW REWARDS →';
   static const String allRewards = 'All rewards';
   static const String pointsUntilFree = 'points until';
@@ -76,7 +76,7 @@ abstract final class AppStrings {
   static const String pointsLabel = 'POINTS';
 
   // Quick Reorder / check-in
-  static const String quickReorderGreeting = 'BUENOS DÍAS 👋';
+  static const String quickReorderGreeting = 'GOOD MORNING 👋';
   static const String quickReorderTitle = 'Dine in?';
   static const String quickReorderSubtitle =
       'Check in at the café and track your visit.';
@@ -88,9 +88,10 @@ abstract final class AppStrings {
   static const String dineIn = 'Dine in';
   static const String delivery = 'Dine in';
   static const String fulfillmentHow = 'Choose your café';
-  static const String fulfillmentHint = 'Pick a location to dine in and track your visit';
-  static const String pickupHint = 'Stay & sip';
-  static const String dineInHint = 'Stay & sip';
+  static const String fulfillmentHint =
+      'Pick a Stay location to dine in and track your visit';
+  static const String pickupHint = 'Stay for another cup';
+  static const String dineInHint = 'Stay for another cup';
   static const String nearbyStore = 'Nearby café';
   static const String nearestToYou = 'Nearest to you';
   static const String otherNearby = 'Other nearby';
@@ -102,26 +103,26 @@ abstract final class AppStrings {
   static const String openLabel = 'Open';
   static const String closedLabel = 'Closed';
   static const String skip = 'Skip →';
-  static const String usualOrderLabel = 'Butter Croissant\nChocolate Chip Cookie';
+  static const String usualOrderLabel = 'Latte\nBerry Danish';
   static const String usualOrderPrice = '—';
 
   // Shop
   static const String shopTitle = 'Menu';
-  static const String shopSubtitle = 'Browse the Juan Valdez café menu.';
+  static const String shopSubtitle = 'Browse the Stay café menu.';
   static const String shopSearchHint = 'Search menu…';
 
   // Profile / Visit tab
   static const String profileName = 'Guest';
-  static const String profileEmail = 'dine-in@juanvaldez.app';
+  static const String profileEmail = 'dine-in@staycafe.app';
   static const String profileCard = 'VISIT';
   static const String profilePoints = 'POINTS';
   static const String profileOrders = 'VISITS';
   static const String profileSeeAll = 'See all';
   static const String profileMember = 'CAFÉ';
-  static const String profileCardHint = 'Scan in-café · Track your dine-in';
+  static const String profileCardHint = 'Scan in-café · Stay for another cup';
   static const String profileRewardReady = 'Free coffee unlocked — claim it!';
 
-  // Buy Now / Checkout (kept for compile; CTAs show coming soon)
+  // Buy Now / Checkout
   static const String buyNow = 'Dine in';
   static const String buyNowHow = 'You are dining in';
   static const String continueLabel = 'Continue';
@@ -180,5 +181,5 @@ abstract final class AppStrings {
   static const String readyNow = 'Ready now';
   static const String detailsArrow = 'Details →';
   static const String visitFinishedHint =
-      'Thanks for dining with Juan Valdez. See you soon.';
+      'Thanks for dining with Stay. See you soon.';
 }
