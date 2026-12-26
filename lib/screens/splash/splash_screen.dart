@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../app/routes/app_routes.dart';
@@ -6,7 +8,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../shell/main_shell_screen.dart';
 
-/// Stay splash — Logo 1 (wordmark) animates in, then Logo 2 (house) animates under it.
+/// JUVA splash — cream wordmark scales/fades in on maroon with a soft glow,
+/// rising steam and a shimmer sweep, then the tagline fades in.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -16,62 +19,44 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  static const int _totalMs = 2400;
+  static const int _totalMs = 2300;
+  static const String _tagline = 'specialty coffee & more';
 
   late final AnimationController _controller;
 
-  late final Animation<double> _logo1Opacity;
-  late final Animation<double> _logo1Scale;
-  late final Animation<double> _logo1SlideY;
-
-  late final Animation<double> _logo2Opacity;
-  late final Animation<double> _logo2Scale;
-  late final Animation<double> _logo2SlideY;
+  late final Animation<double> _glow;
+  late final Animation<double> _logoOpacity;
+  late final Animation<double> _logoScale;
+  late final Animation<double> _shimmer;
+  late final Animation<double> _steam;
+  late final Animation<double> _lineWidth;
+  late final Animation<double> _taglineOpacity;
+  late final Animation<double> _taglineSlide;
 
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: _totalMs),
     );
 
-    // Phase 1: Logo 1 ("stay. FOR ANOTHER CUP")
-    final logo1Curve = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.06, 0.36, curve: Curves.easeOutCubic),
-    );
-    _logo1Opacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.06, 0.30, curve: Curves.easeOut),
-      ),
-    );
-    _logo1Scale = Tween<double>(begin: 0.86, end: 1.0).animate(logo1Curve);
-    _logo1SlideY = Tween<double>(begin: 14.0, end: 0.0).animate(logo1Curve);
+    Animation<double> interval(double a, double b, Curve c) =>
+        CurvedAnimation(parent: _controller, curve: Interval(a, b, curve: c));
 
-    // Phase 2: Logo 2 (Stay house mark) enters underneath Logo 1
-    final logo2Motion = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.34, 0.66, curve: Curves.easeOutBack),
-    );
-    _logo2Opacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.34, 0.56, curve: Curves.easeOut),
-      ),
-    );
-    _logo2Scale = Tween<double>(begin: 0.72, end: 1.0).animate(logo2Motion);
-    _logo2SlideY = Tween<double>(begin: 22.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.34, 0.64, curve: Curves.easeOutCubic),
-      ),
-    );
+    _glow = interval(0.0, 0.45, Curves.easeOut);
+    _logoOpacity = interval(0.05, 0.35, Curves.easeOut);
+    _logoScale = Tween<double>(begin: 0.78, end: 1.0)
+        .animate(interval(0.05, 0.50, Curves.easeOutBack));
+    _shimmer = interval(0.42, 0.72, Curves.easeInOut);
+    _steam = interval(0.30, 1.0, Curves.linear);
+    _lineWidth = interval(0.48, 0.70, Curves.easeOutCubic);
+    _taglineOpacity = interval(0.55, 0.80, Curves.easeOut);
+    _taglineSlide = Tween<double>(begin: 10, end: 0)
+        .animate(interval(0.55, 0.82, Curves.easeOutCubic));
 
-    _controller.forward();
     _controller.addStatusListener(_onStatus);
+    _controller.forward();
   }
 
   void _onStatus(AnimationStatus status) {
@@ -84,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen>
       PageRouteBuilder<void>(
         settings: const RouteSettings(name: AppRoutes.home),
         pageBuilder: (_, __, ___) => const MainShellScreen(),
-        transitionDuration: const Duration(milliseconds: 480),
+        transitionDuration: const Duration(milliseconds: 520),
         transitionsBuilder: (_, animation, __, child) {
           final curved = CurvedAnimation(
             parent: animation,
@@ -94,7 +79,10 @@ class _SplashScreenState extends State<SplashScreen>
             color: AppColors.brandPrimary,
             child: FadeTransition(
               opacity: curved,
-              child: child,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 1.04, end: 1.0).animate(curved),
+                child: child,
+              ),
             ),
           );
         },
@@ -112,8 +100,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final logo1Width = size.width >= 700 ? 280.0 : size.width * 0.56;
-    final logo2Width = size.width >= 700 ? 96.0 : size.width * 0.22;
+    final logoWidth = size.width >= 700 ? 300.0 : size.width * 0.58;
 
     return Scaffold(
       backgroundColor: AppColors.brandPrimary,
@@ -121,74 +108,151 @@ class _SplashScreenState extends State<SplashScreen>
         animation: _controller,
         builder: (context, _) {
           return DecoratedBox(
-            decoration: const BoxDecoration(
-              gradient: AppColors.splashGradient,
-            ),
-            child: SizedBox.expand(
-              child: Center(
-                child: Column(
+            decoration: const BoxDecoration(gradient: AppColors.splashGradient),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // Soft warm glow behind the logo
+                Opacity(
+                  opacity: _glow.value * 0.55,
+                  child: Container(
+                    width: logoWidth * 1.6,
+                    height: logoWidth * 1.6,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          AppColors.cream.withValues(alpha: 0.22),
+                          AppColors.cream.withValues(alpha: 0.0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Logo 1: stay. FOR ANOTHER CUP
+                    // Rising steam above the wordmark
+                    SizedBox(
+                      width: logoWidth * 0.5,
+                      height: 56,
+                      child: CustomPaint(
+                        painter: _SteamPainter(
+                          progress: _steam.value,
+                          color: AppColors.cream,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Opacity(
-                      opacity: _logo1Opacity.value.clamp(0.0, 1.0),
-                      child: Transform.translate(
-                        offset: Offset(0, _logo1SlideY.value),
-                        child: Transform.scale(
-                          scale: _logo1Scale.value,
+                      opacity: _logoOpacity.value.clamp(0.0, 1.0),
+                      child: Transform.scale(
+                        scale: _logoScale.value,
+                        child: ShaderMask(
+                          blendMode: BlendMode.srcATop,
+                          shaderCallback: (rect) {
+                            final t = _shimmer.value;
+                            final dx = -1.5 + 3.0 * t;
+                            return LinearGradient(
+                              begin: Alignment(dx - 0.4, -0.3),
+                              end: Alignment(dx + 0.4, 0.3),
+                              colors: [
+                                AppColors.cream,
+                                t > 0 && t < 1
+                                    ? Colors.white
+                                    : AppColors.cream,
+                                AppColors.cream,
+                              ],
+                              stops: const [0.35, 0.5, 0.65],
+                            ).createShader(rect);
+                          },
                           child: Image.asset(
                             AppAssets.logo,
-                            width: logo1Width,
+                            width: logoWidth,
                             fit: BoxFit.contain,
                             color: AppColors.cream,
                             colorBlendMode: BlendMode.srcIn,
                             filterQuality: FilterQuality.high,
-                            errorBuilder: (_, __, ___) {
-                              return Text(
-                                AppStrings.appName,
-                                style: TextStyle(
-                                  color: AppColors.cream,
-                                  fontSize: size.width * 0.09,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 0.6,
-                                ),
-                              );
-                            },
+                            errorBuilder: (_, __, ___) => Text(
+                              AppStrings.appName,
+                              style: TextStyle(
+                                color: AppColors.cream,
+                                fontSize: size.width * 0.14,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 2,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 22),
-                    // Logo 2: Stay house illustration under Logo 1
+                    const SizedBox(height: 18),
+                    Container(
+                      width: logoWidth * 0.32 * _lineWidth.value,
+                      height: 1.4,
+                      color: AppColors.cream.withValues(alpha: 0.7),
+                    ),
+                    const SizedBox(height: 14),
                     Opacity(
-                      opacity: _logo2Opacity.value.clamp(0.0, 1.0),
+                      opacity: _taglineOpacity.value.clamp(0.0, 1.0),
                       child: Transform.translate(
-                        offset: Offset(0, _logo2SlideY.value),
-                        child: Transform.scale(
-                          scale: _logo2Scale.value,
-                          child: Image.asset(
-                            AppAssets.logoHouse,
-                            width: logo2Width,
-                            fit: BoxFit.contain,
-                            filterQuality: FilterQuality.high,
-                            errorBuilder: (_, __, ___) {
-                              return Icon(
-                                Icons.home_outlined,
-                                color: AppColors.cream,
-                                size: logo2Width * 0.7,
-                              );
-                            },
+                        offset: Offset(0, _taglineSlide.value),
+                        child: Text(
+                          _tagline,
+                          style: TextStyle(
+                            color: AppColors.cream.withValues(alpha: 0.92),
+                            fontSize: size.width >= 700 ? 18 : 15,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 2.2,
                           ),
                         ),
                       ),
                     ),
                   ],
                 ),
-              ),
+              ],
             ),
           );
         },
       ),
     );
   }
+}
+
+/// Three soft wavy steam wisps rising and fading.
+class _SteamPainter extends CustomPainter {
+  _SteamPainter({required this.progress, required this.color});
+
+  final double progress;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    for (var i = 0; i < 3; i++) {
+      final local = ((progress * 1.4) - i * 0.18).clamp(0.0, 1.0);
+      if (local <= 0) continue;
+      final opacity = math.sin(local * math.pi) * 0.45;
+      final x0 = size.width * (0.3 + i * 0.2);
+      final rise = size.height * (1 - local * 0.6);
+      final path = Path()..moveTo(x0, rise + size.height * 0.4);
+      for (var s = 1; s <= 12; s++) {
+        final f = s / 12;
+        final y = rise + size.height * 0.4 - f * size.height * 0.75;
+        final x = x0 + math.sin(f * math.pi * 2 + local * 6 + i) * 6;
+        path.lineTo(x, y);
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = color.withValues(alpha: opacity)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SteamPainter old) => old.progress != progress;
 }

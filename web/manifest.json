@@ -1,11 +1,11 @@
 {
-    "name": "stay",
-    "short_name": "stay",
+    "name": "JUVA",
+    "short_name": "JUVA",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#490C0B",
-    "theme_color": "#490C0B",
-    "description": "A new Flutter project.",
+    "background_color": "#5E1A26",
+    "theme_color": "#5E1A26",
+    "description": "JUVA — specialty coffee & more",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

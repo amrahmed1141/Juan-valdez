@@ -47,7 +47,7 @@ abstract final class RewardMockData {
     ),
     RewardModel(
       id: 'rw_berry_crown',
-      title: 'Free Stay Berry Crown',
+      title: 'Free JUVA Berry Crown',
       imagePath: AppAssets.stayPastry,
       costPts: 1100,
     ),

@@ -448,7 +448,7 @@ abstract final class ProductMockData {
 
   static const ProductModel signatureBerryTart = ProductModel(
     id: 'signature_berry_tart',
-    name: 'Stay Berry Crown',
+    name: 'JUVA Berry Crown',
     description:
         'Our signature laminated crown pastry layered with crème pâtissière and mixed berries.',
     price: 165,
@@ -661,7 +661,7 @@ abstract final class ProductMockData {
 
   static const StoreModel defaultStore = StoreModel(
     id: 'zamalek',
-    name: 'Stay Zamalek',
+    name: 'JUVA Zamalek',
     distanceKm: 0.6,
     status: 'Open',
     readyInMinutes: 6,
@@ -677,7 +677,7 @@ abstract final class ProductMockData {
     defaultStore,
     StoreModel(
       id: 'new_cairo',
-      name: 'Stay New Cairo',
+      name: 'JUVA New Cairo',
       distanceKm: 2.4,
       status: 'Open',
       readyInMinutes: 8,
@@ -690,7 +690,7 @@ abstract final class ProductMockData {
     ),
     StoreModel(
       id: 'maadi',
-      name: 'Stay Maadi',
+      name: 'JUVA Maadi',
       distanceKm: 3.1,
       status: 'Open',
       readyInMinutes: 10,
@@ -703,7 +703,7 @@ abstract final class ProductMockData {
     ),
     StoreModel(
       id: 'alex',
-      name: 'Stay Alexandria',
+      name: 'JUVA Alexandria',
       distanceKm: 180,
       status: 'Closed',
       readyInMinutes: 15,

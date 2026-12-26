@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Stay Café brand palette.
+/// JUVA specialty coffee brand palette (maroon & cream).
 abstract final class AppColors {
   // Core brand colors
-  static const Color brandPrimary = Color(0xFF490C0B);
-  static const Color brandSecondary = Color(0xFF5A2620);
-  static const Color cream = Color(0xFFEEE5D6);
+  static const Color brandPrimary = Color(0xFF5E1A26);
+  static const Color brandSecondary = Color(0xFF7A2C38);
+  static const Color cream = Color(0xFFF3E3C3);
   static const Color taupe = Color(0xFF938572);
-  static const Color dark = Color(0xFF34110A);
+  static const Color dark = Color(0xFF3A0F18);
   static const Color white = Color(0xFFFFFFFF);
 
   /// Semantic aliases mapped to Stay palette.
@@ -50,8 +50,8 @@ abstract final class AppColors {
 
   static const LinearGradient primaryPinkGradient = LinearGradient(
     colors: [
-      Color(0xFF490C0B),
-      Color(0xFF5A2620),
+      Color(0xFF5E1A26),
+      Color(0xFF7A2C38),
       Color(0xFF938572),
     ],
     begin: Alignment.topLeft,
@@ -60,8 +60,8 @@ abstract final class AppColors {
 
   static const LinearGradient brandGradient = LinearGradient(
     colors: [
-      Color(0xFF490C0B),
-      Color(0xFF5A2620),
+      Color(0xFF5E1A26),
+      Color(0xFF7A2C38),
     ],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
@@ -69,9 +69,9 @@ abstract final class AppColors {
 
   static const LinearGradient splashGradient = LinearGradient(
     colors: [
-      Color(0xFF5A2620),
-      Color(0xFF490C0B),
-      Color(0xFF34110A),
+      Color(0xFF7A2C38),
+      Color(0xFF5E1A26),
+      Color(0xFF3A0F18),
     ],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

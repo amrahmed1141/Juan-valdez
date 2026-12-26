@@ -1,11 +1,11 @@
 abstract final class AppStrings {
-  static const String appName = 'stay';
-  static const String brandTagline = 'For another cup · Dine in & track';
+  static const String appName = 'JUVA';
+  static const String brandTagline = 'Specialty coffee & more';
   static const String onboardingSubtitle =
-      'Scan the café QR, follow your visit live, and stay for another cup.';
+      'Scan the café QR, follow your visit live, and enjoy specialty coffee & more at JUVA.';
   static const String explore = 'EXPLORE';
   static const String homeSubtitle =
-      'Dine in at Stay — browse the menu and track your visit.';
+      'Dine in at JUVA — browse the menu and track your visit.';
   static const String categorySignature = 'Signature';
   static const String categoryCookies = 'Bakery';
   static const String categoryCroissant = 'Pastry';
@@ -25,7 +25,7 @@ abstract final class AppStrings {
   static const String exploreCroissant = 'PASTRY';
   static const String exploreCookies = 'BAKERY';
   static const String order = 'Visit';
-  static const String sense = 'Stay';
+  static const String sense = 'JUVA';
   static const String addToCart = 'VIEW MENU';
   static const String viewDetails = 'View Details';
   static const String myCart = 'My Visit';
@@ -50,7 +50,7 @@ abstract final class AppStrings {
   static const String homeGreeting = 'Good morning 👋';
   static const String homeSearchHint = 'What are you craving today?';
   static const String pickedForYou = 'PICKED FOR YOU ✨';
-  static const String pickedForYouHint = 'Stay signature · fresh today';
+  static const String pickedForYouHint = 'JUVA signature · fresh today';
   static const String asYourUsual = 'AS YOUR USUAL';
   static const String asYourUsualHint = 'Your go-to · last visit';
   static const String usualChip = 'USUAL';
@@ -64,7 +64,7 @@ abstract final class AppStrings {
       'You already have an active visit — finish it first.';
   static const String trendingNow = 'TRENDING NOW 🔥';
   static const String trendingHint = 'Signature cups, matcha & fresh pastry';
-  static const String dunkinRewards = 'STAY REWARDS ☕';
+  static const String dunkinRewards = 'JUVA REWARDS ☕';
   static const String viewRewards = 'VIEW REWARDS →';
   static const String allRewards = 'All rewards';
   static const String pointsUntilFree = 'points until';
@@ -89,9 +89,9 @@ abstract final class AppStrings {
   static const String delivery = 'Dine in';
   static const String fulfillmentHow = 'Choose your café';
   static const String fulfillmentHint =
-      'Pick a Stay location to dine in and track your visit';
-  static const String pickupHint = 'Stay for another cup';
-  static const String dineInHint = 'Stay for another cup';
+      'Pick a JUVA location to dine in and track your visit';
+  static const String pickupHint = 'Specialty coffee & more';
+  static const String dineInHint = 'Specialty coffee & more';
   static const String nearbyStore = 'Nearby café';
   static const String nearestToYou = 'Nearest to you';
   static const String otherNearby = 'Other nearby';
@@ -108,18 +108,18 @@ abstract final class AppStrings {
 
   // Shop
   static const String shopTitle = 'Menu';
-  static const String shopSubtitle = 'Browse the Stay café menu.';
+  static const String shopSubtitle = 'Browse the JUVA menu.';
   static const String shopSearchHint = 'Search menu…';
 
   // Profile / Visit tab
   static const String profileName = 'Guest';
-  static const String profileEmail = 'dine-in@staycafe.app';
+  static const String profileEmail = 'dine-in@juva.coffee';
   static const String profileCard = 'VISIT';
   static const String profilePoints = 'POINTS';
   static const String profileOrders = 'VISITS';
   static const String profileSeeAll = 'See all';
   static const String profileMember = 'CAFÉ';
-  static const String profileCardHint = 'Scan in-café · Stay for another cup';
+  static const String profileCardHint = 'Scan in-café · Specialty coffee & more';
   static const String profileRewardReady = 'Free coffee unlocked — claim it!';
 
   // Buy Now / Checkout
@@ -181,5 +181,5 @@ abstract final class AppStrings {
   static const String readyNow = 'Ready now';
   static const String detailsArrow = 'Details →';
   static const String visitFinishedHint =
-      'Thanks for dining with Stay. See you soon.';
+      'Thanks for dining with JUVA. See you soon.';
 }
