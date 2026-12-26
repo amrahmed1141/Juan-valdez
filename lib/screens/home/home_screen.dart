@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../app/routes/app_routes.dart';
-import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_theme.dart';
@@ -207,43 +206,14 @@ class _HomeHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: AppColors.brandRed,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Image.asset(
-                  AppAssets.logo,
-                  height: 24,
-                  fit: BoxFit.contain,
-                  color: AppColors.cream,
-                  colorBlendMode: BlendMode.srcIn,
-                  errorBuilder: (_, __, ___) => Text(
-                    AppStrings.appName,
-                    style: GoogleFonts.nunito(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.white,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                AppStrings.homeGreeting,
-                style: GoogleFonts.nunito(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  height: 1.2,
-                ),
-              ),
-            ],
+          child: Text(
+            AppStrings.homeGreeting,
+            style: GoogleFonts.nunito(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textPrimary,
+              height: 1.2,
+            ),
           ),
         ),
         _HeaderCircleButton(
@@ -251,27 +221,6 @@ class _HomeHeader extends StatelessWidget {
           onTap: () {
             AppSnackbars.show(context, AppStrings.comingSoon);
           },
-        ),
-        const SizedBox(width: 10),
-        GestureDetector(
-          onTap: () {
-            context.read<HomeCubit>().setNavIndex(3);
-          },
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.brandRed,
-              border: Border.all(color: AppColors.white, width: 2),
-              boxShadow: AppTheme.softShadowLight,
-            ),
-            child: const Icon(
-              Icons.table_restaurant_rounded,
-              color: AppColors.white,
-              size: 22,
-            ),
-          ),
         ),
       ],
     );

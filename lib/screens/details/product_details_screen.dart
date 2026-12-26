@@ -7,19 +7,16 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../app/routes/app_routes.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../cubits/home/home_cubit.dart';
 import '../../cubits/home/home_state.dart';
-import '../../cubits/order/order_cubit.dart';
-import '../../cubits/order/order_state.dart';
 import '../../data/mock/product_mock_data.dart';
-import '../../data/models/buy_now_args.dart';
+import '../../data/models/order_flow_args.dart';
 import '../../data/models/cart_item_model.dart';
 import '../../data/models/product_model.dart';
 import '../../data/models/product_details_args.dart';
-import '../../widgets/fulfillment_sheet.dart';
 import '../../widgets/product_hero.dart';
+import '../order_flow/widgets/order_type_bottom_sheet.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   const ProductDetailsScreen({super.key, required this.args});
@@ -61,8 +58,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
   String get _displayName =>
       _hasCombo ? '${_current.name} Combo' : _current.name;
 
-  double get _unitPrice =>
-      _current.price + (_selectedPair?.price ?? 0);
+  double get _unitPrice => _current.price + (_selectedPair?.price ?? 0);
 
   double get _totalPrice => _unitPrice * _quantity;
 
@@ -115,8 +111,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
   @override
   void initState() {
     super.initState();
-    _currentIndex =
-        widget.args.initialIndex.clamp(0, _products.length - 1);
+    _currentIndex = widget.args.initialIndex.clamp(0, _products.length - 1);
     _page = _currentIndex.toDouble();
     _pageController = PageController(
       initialPage: _currentIndex,
@@ -279,33 +274,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
     });
   }
 
-  void _addToCart() {
-    AppSnackbars.show(context, AppStrings.orderingDisabled);
-  }
-
-  Future<void> _buyNow() async {
-    final active = context.read<OrderCubit>().state.activeOrder;
-    if (active != null) {
-      await Navigator.of(context).pushNamed(
-        AppRoutes.orderDetails,
-        arguments: active.id,
-      );
-      return;
-    }
-
-    final home = context.read<HomeCubit>().state;
-    final choice = await showFulfillmentSheet(
-      context: context,
-      initialMode: FulfillmentMode.dineIn,
-      initialStore: home.selectedStore,
-    );
-    if (!mounted || choice == null) return;
-
-    context.read<HomeCubit>().setFulfillment(
-          mode: FulfillmentMode.dineIn,
-          store: choice.store,
-        );
-
+  Future<void> _startOrder() async {
     final items = <CartItemModel>[
       CartItemModel(product: _current, quantity: _quantity),
     ];
@@ -314,13 +283,26 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
       items.add(CartItemModel(product: pair, quantity: _quantity));
     }
 
+    // Ask Dine in / Pick up before entering the order flow.
+    final store = context.read<HomeCubit>().state.selectedStore;
+    final choice = await showOrderTypeBottomSheet(
+      context: context,
+      subtitle: '${store.name} · Ready in ~${store.readyInMinutes} min',
+    );
+    if (!mounted || choice == null) return;
+
+    final args = OrderFlowArgs(items: items);
+    if (choice == OrderFulfillmentType.dineIn) {
+      await Navigator.of(context).pushNamed(
+        AppRoutes.pickTable,
+        arguments: args.copyWith(fulfillmentType: OrderFulfillmentType.dineIn),
+      );
+      return;
+    }
+
     await Navigator.of(context).pushNamed(
-      AppRoutes.buyNowCheckout,
-      arguments: BuyNowArgs(
-        items: items,
-        mode: FulfillmentMode.dineIn,
-        store: choice.store,
-      ),
+      AppRoutes.orderFlow,
+      arguments: args.copyWith(fulfillmentType: OrderFulfillmentType.pickup),
     );
   }
 
@@ -392,8 +374,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
             }
           : null,
       onPairTap: _onPairTap,
-      onAddToCart: _addToCart,
-      onBuyNow: _buyNow,
+      onOrder: _startOrder,
     );
 
     Widget fadeChrome(Widget child) {
@@ -453,14 +434,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
                     itemBuilder: (context, index) {
                       final product = _products[index];
                       final distance = (_page - index).abs();
-                      final scale =
-                          (1 - (distance * 0.12)).clamp(0.88, 1.0);
-                      final opacity =
-                          (1 - (distance * 0.35)).clamp(0.55, 1.0);
+                      final scale = (1 - (distance * 0.12)).clamp(0.88, 1.0);
+                      final opacity = (1 - (distance * 0.35)).clamp(0.55, 1.0);
 
                       final isCurrent = index == _currentIndex;
-                      final isOpeningHero =
-                          index == widget.args.initialIndex;
+                      final isOpeningHero = index == widget.args.initialIndex;
                       final card = _ProductCard(
                         product: product,
                         quantity: isCurrent ? _quantity : 1,
@@ -471,9 +449,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen>
                         heroTag: widget.args.effectiveHeroTag,
                         chromeAnimation: isOpeningHero ? chromeFade : null,
                         imageAreaKey: isCurrent ? _mainImageKey : null,
-                        pairedProduct: isCurrent && _pairSettled
-                            ? _selectedPair
-                            : null,
+                        pairedProduct:
+                            isCurrent && _pairSettled ? _selectedPair : null,
                         reservePairSlot: isCurrent &&
                             (_pairSettled ||
                                 (_isFlying && _selectedPair != null)),
@@ -542,8 +519,7 @@ class _GlassInfoPanel extends StatelessWidget {
     required this.expanded,
     required this.pairs,
     required this.onPairTap,
-    required this.onAddToCart,
-    required this.onBuyNow,
+    required this.onOrder,
     required this.pairThumbKeyFor,
     this.selectedPairId,
     this.onToggleDescription,
@@ -566,8 +542,7 @@ class _GlassInfoPanel extends StatelessWidget {
   final GlobalKey Function(ProductModel pair) pairThumbKeyFor;
   final ValueChanged<ProductModel> onPairTap;
   final VoidCallback? onToggleDescription;
-  final VoidCallback onAddToCart;
-  final VoidCallback onBuyNow;
+  final VoidCallback onOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -578,8 +553,7 @@ class _GlassInfoPanel extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: AppColors.white.withOpacity(0.55),
-            borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(28)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
             border: Border(
               top: BorderSide(
                 color: AppColors.white.withOpacity(0.7),
@@ -647,8 +621,7 @@ class _GlassInfoPanel extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 _BottomActions(
-                  onAddToCart: onAddToCart,
-                  onBuyNow: onBuyNow,
+                  onOrder: onOrder,
                 ),
               ],
             ),
@@ -800,6 +773,7 @@ class _ProductCard extends StatelessWidget {
   final String totalPrice;
   final bool isHero;
   final String? heroTag;
+
   /// Fades card chrome only — never the [ProductHero] image.
   final Animation<double>? chromeAnimation;
   final GlobalKey? imageAreaKey;
@@ -877,9 +851,7 @@ class _ProductCard extends StatelessWidget {
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
                   size: 20,
-                  color: liked
-                      ? AppColors.primaryPink
-                      : AppColors.textPrimary,
+                  color: liked ? AppColors.primaryPink : AppColors.textPrimary,
                 ),
               ),
             ),
@@ -1067,8 +1039,7 @@ class _PageIndicator extends StatelessWidget {
       children: List.generate(count.clamp(0, 8), (index) {
         final visibleCount = count > 8 ? 8 : count;
         final active = count > 8
-            ? (currentIndex / (count - 1) * (visibleCount - 1)).round() ==
-                index
+            ? (currentIndex / (count - 1) * (visibleCount - 1)).round() == index
             : index == currentIndex;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 220),
@@ -1456,81 +1427,57 @@ class _PairMiniCard extends StatelessWidget {
 }
 
 class _BottomActions extends StatelessWidget {
-  const _BottomActions({
-    required this.onAddToCart,
-    required this.onBuyNow,
-  });
+  const _BottomActions({required this.onOrder});
 
-  final VoidCallback onAddToCart;
-  final VoidCallback onBuyNow;
+  final VoidCallback onOrder;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<OrderCubit, OrderState>(
-      buildWhen: (prev, next) =>
-          prev.activeOrder?.id != next.activeOrder?.id ||
-          prev.activeOrder?.status != next.activeOrder?.status,
-      builder: (context, orderState) {
-        final hasActive = orderState.activeOrder != null;
-        final ctaLabel =
-            hasActive ? AppStrings.viewOrderStatus : AppStrings.dineIn;
-
-        return Row(
-          children: [
-            Expanded(
-              child: SizedBox(
-                height: 52,
-                child: Material(
-                  color: AppColors.exploreSection.withOpacity(0.9),
-                  borderRadius: BorderRadius.circular(28),
-                  child: InkWell(
-                    onTap: onAddToCart,
-                    borderRadius: BorderRadius.circular(28),
-                    child: Center(
-                      child: Text(
-                        AppStrings.viewDetails,
-                        style: GoogleFonts.nunito(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: SizedBox(
-                height: 52,
-                child: Material(
-                  color: AppColors.brandRed,
-                  borderRadius: BorderRadius.circular(28),
-                  child: InkWell(
-                    onTap: onBuyNow,
-                    borderRadius: BorderRadius.circular(28),
-                    child: Center(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        child: Text(
-                          ctaLabel,
-                          key: ValueKey(ctaLabel),
-                          style: GoogleFonts.nunito(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.brandRed.withValues(alpha: 0.26),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
             ),
           ],
-        );
-      },
+        ),
+        child: Material(
+          color: AppColors.brandRed,
+          borderRadius: BorderRadius.circular(28),
+          child: InkWell(
+            onTap: onOrder,
+            borderRadius: BorderRadius.circular(28),
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Order',
+                    style: GoogleFonts.nunito(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.4,
+                      color: AppColors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 19,
+                    color: AppColors.white,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

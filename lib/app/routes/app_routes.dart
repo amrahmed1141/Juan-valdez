@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../data/models/buy_now_args.dart';
+import '../../data/models/order_flow_args.dart';
 import '../../data/models/product_model.dart';
 import '../../data/models/product_details_args.dart';
 import '../../screens/cart/cart_screen.dart';
@@ -9,6 +10,8 @@ import '../../screens/checkout/buy_now_checkout_screen.dart';
 import '../../screens/details/product_details_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/order/order_details_screen.dart';
+import '../../screens/order_flow/order_flow_screen.dart';
+import '../../screens/order_flow/pick_table_screen.dart';
 import '../../screens/quick_reorder/quick_reorder_screen.dart';
 import '../../screens/rewards/rewards_screen.dart';
 import '../../screens/shell/main_shell_screen.dart';
@@ -23,6 +26,8 @@ abstract final class AppRoutes {
   static const String cart = '/cart';
   static const String buyNowCheckout = '/buy-now-checkout';
   static const String orderDetails = '/order-details';
+  static const String orderFlow = '/order-flow';
+  static const String pickTable = '/pick-table';
   static const String rewards = '/rewards';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -48,6 +53,22 @@ abstract final class AppRoutes {
           );
         }
         return _slideUp(BuyNowCheckoutScreen(args: args), settings);
+      case orderFlow:
+        final args = settings.arguments;
+        if (args is! OrderFlowArgs) {
+          throw ArgumentError(
+            'Order flow expects OrderFlowArgs, got ${args.runtimeType}',
+          );
+        }
+        return _slideUp(OrderFlowScreen(args: args), settings);
+      case pickTable:
+        final args = settings.arguments;
+        if (args is! OrderFlowArgs) {
+          throw ArgumentError(
+            'Pick table expects OrderFlowArgs, got ${args.runtimeType}',
+          );
+        }
+        return _slideUp(PickTableScreen(args: args), settings);
       case orderDetails:
         final id = settings.arguments;
         if (id is! String) {
