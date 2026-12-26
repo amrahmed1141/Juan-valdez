@@ -59,7 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void setNavIndex(int index) {
-    emit(state.copyWith(navIndex: index.clamp(0, 2)));
+    emit(state.copyWith(navIndex: index.clamp(0, 3)));
   }
 
   void toggleExpanded(String productId) {

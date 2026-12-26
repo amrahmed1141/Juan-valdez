@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/constants/app_colors.dart';
 import '../../cubits/home/home_cubit.dart';
 import '../../cubits/home/home_state.dart';
+import '../../widgets/fulfillment_chip.dart';
 import '../../widgets/soft_bottom_nav_bar.dart';
 import '../home/home_screen.dart';
+import '../orders/orders_screen.dart';
 import '../profile/profile_screen.dart';
 import '../shop/shop_screen.dart';
 
-/// Root shell: Home · Menu · Visit.
+/// Root shell: Home · Explore · Orders · Profile (+ dine-in FAB).
 class MainShellScreen extends StatelessWidget {
   const MainShellScreen({super.key});
 
@@ -25,11 +27,12 @@ class MainShellScreen extends StatelessWidget {
             buildWhen: (prev, next) => prev.navIndex != next.navIndex,
             builder: (context, state) {
               return IndexedStack(
-                index: state.navIndex.clamp(0, 2),
+                index: state.navIndex.clamp(0, 3),
                 sizing: StackFit.expand,
                 children: const [
                   HomeScreen(),
                   ShopScreen(),
+                  OrdersScreen(),
                   ProfileScreen(),
                 ],
               );
@@ -43,7 +46,8 @@ class MainShellScreen extends StatelessWidget {
               buildWhen: (prev, next) => prev.navIndex != next.navIndex,
               builder: (context, state) {
                 return SoftBottomNavBar(
-                  currentIndex: state.navIndex.clamp(0, 2),
+                  currentIndex: state.navIndex.clamp(0, 3),
+                  trailing: const FulfillmentFab(),
                   onTap: (index) {
                     context.read<HomeCubit>().setNavIndex(index);
                   },

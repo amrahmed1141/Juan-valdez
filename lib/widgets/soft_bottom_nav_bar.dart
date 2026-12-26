@@ -5,19 +5,25 @@ import 'package:flutter/services.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_strings.dart';
 
-/// Floating glass bottom navigation — Home · Menu · Visit.
+/// Floating glass bottom navigation — Home · Explore · Orders · Profile,
+/// with an optional [trailing] FAB beside the pill.
 class SoftBottomNavBar extends StatelessWidget {
   const SoftBottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
     this.cartBadge = 0,
+    this.trailing,
   });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
   final int cartBadge;
+
+  /// Widget shown at the right end of the bar (e.g. the dine-in FAB).
+  final Widget? trailing;
 
   static const double barHeight = 64;
 
@@ -27,12 +33,25 @@ class SoftBottomNavBar extends StatelessWidget {
   }
 
   static const _items = <_NavDest>[
-    _NavDest(icon: Iconsax.home_2, activeIcon: Iconsax.home_25, label: 'Home'),
-    _NavDest(icon: Iconsax.shop, activeIcon: Iconsax.shop5, label: 'Menu'),
     _NavDest(
-      icon: Iconsax.location,
-      activeIcon: Iconsax.location5,
-      label: 'Visit',
+      icon: Iconsax.home_2,
+      activeIcon: Iconsax.home_25,
+      label: AppStrings.navHome,
+    ),
+    _NavDest(
+      icon: Iconsax.discover,
+      activeIcon: Iconsax.discover5,
+      label: AppStrings.navExplore,
+    ),
+    _NavDest(
+      icon: Iconsax.receipt_2,
+      activeIcon: Iconsax.receipt_25,
+      label: AppStrings.navOrders,
+    ),
+    _NavDest(
+      icon: Iconsax.profile_circle,
+      activeIcon: Iconsax.profile_circle5,
+      label: AppStrings.navProfile,
     ),
   ];
 
@@ -43,55 +62,68 @@ class SoftBottomNavBar extends StatelessWidget {
     return RepaintBoundary(
       child: Padding(
         padding: EdgeInsets.fromLTRB(18, 0, 18, bottomSafe > 0 ? 10 : 16),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(32),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Colors.white.withValues(alpha: 0.72),
-                    Colors.white.withValues(alpha: 0.48),
-                  ],
-                ),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.75),
-                  width: 1.2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.dark.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(child: _buildPill()),
+            if (trailing != null) ...[
+              const SizedBox(width: 12),
+              trailing!,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPill() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(32),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(32),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Colors.white.withValues(alpha: 0.72),
+                Colors.white.withValues(alpha: 0.48),
+              ],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.75),
+              width: 1.2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.dark.withValues(alpha: 0.08),
+                blurRadius: 24,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: SizedBox(
+            height: barHeight,
+            child: Row(
+              children: [
+                for (var i = 0; i < _items.length; i++)
+                  Expanded(
+                    child: _NavItem(
+                      icon: _items[i].icon,
+                      activeIcon: _items[i].activeIcon,
+                      label: _items[i].label,
+                      selected: currentIndex == i,
+                      badge: 0,
+                      onTap: () {
+                        if (currentIndex == i) return;
+                        HapticFeedback.selectionClick();
+                        onTap(i);
+                      },
+                    ),
                   ),
-                ],
-              ),
-              child: SizedBox(
-                height: barHeight,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < _items.length; i++)
-                      Expanded(
-                        child: _NavItem(
-                          icon: _items[i].icon,
-                          activeIcon: _items[i].activeIcon,
-                          label: _items[i].label,
-                          selected: currentIndex == i,
-                          badge: 0,
-                          onTap: () {
-                            if (currentIndex == i) return;
-                            HapticFeedback.selectionClick();
-                            onTap(i);
-                          },
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+              ],
             ),
           ),
         ),
@@ -140,7 +172,7 @@ class _NavItem extends StatelessWidget {
           AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               color: selected
                   ? AppColors.brandRed.withValues(alpha: 0.14)
@@ -192,7 +224,10 @@ class _NavItem extends StatelessWidget {
               color: selected ? AppColors.brandRed : AppColors.navInactive,
               height: 1.1,
             ),
-            child: Text(label),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label, maxLines: 1),
+            ),
           ),
         ],
       ),

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_strings.dart';
 import '../core/theme/app_theme.dart';
 import '../cubits/home/home_cubit.dart';
 import '../cubits/home/home_state.dart';
@@ -191,6 +192,84 @@ class _FulfillmentChipState extends State<FulfillmentChip>
                       ),
                     ),
                   ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Maroon circular dine-in FAB shown beside the bottom nav bar.
+/// Opens the same fulfillment sheet as [FulfillmentChip].
+class FulfillmentFab extends StatefulWidget {
+  const FulfillmentFab({super.key});
+
+  static const double size = 60;
+
+  @override
+  State<FulfillmentFab> createState() => _FulfillmentFabState();
+}
+
+class _FulfillmentFabState extends State<FulfillmentFab> {
+  bool _sheetOpen = false;
+
+  Future<void> _openSheet() async {
+    if (_sheetOpen) return;
+    final cubit = context.read<HomeCubit>();
+    final state = cubit.state;
+    HapticFeedback.selectionClick();
+    setState(() => _sheetOpen = true);
+
+    final result = await showFulfillmentSheet(
+      context: context,
+      initialMode: state.fulfillmentMode,
+      initialStore: state.selectedStore,
+    );
+
+    if (!mounted) return;
+    setState(() => _sheetOpen = false);
+    if (result == null) return;
+
+    cubit.setFulfillment(mode: result.mode, store: result.store);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (prev, next) => prev.fulfillmentMode != next.fulfillmentMode,
+      builder: (context, state) {
+        final icon = state.isPickup
+            ? Icons.storefront_rounded
+            : Icons.table_restaurant_rounded;
+        return Tooltip(
+          message: AppStrings.dineInFabTooltip,
+          child: AnimatedScale(
+            scale: _sheetOpen ? 0.94 : 1,
+            duration: const Duration(milliseconds: 160),
+            child: Material(
+              color: AppColors.brandPrimary,
+              shape: const CircleBorder(),
+              elevation: 0,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: _openSheet,
+                child: Container(
+                  width: FulfillmentFab.size,
+                  height: FulfillmentFab.size,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.brandPrimary.withValues(alpha: 0.35),
+                        blurRadius: 18,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Icon(icon, color: AppColors.cream, size: 26),
                 ),
               ),
             ),

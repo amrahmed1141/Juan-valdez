@@ -107,8 +107,27 @@ abstract final class AppStrings {
   static const String usualOrderPrice = '—';
 
   // Shop
-  static const String shopTitle = 'Menu';
-  static const String shopSubtitle = 'Browse the JUVA menu.';
+  static const String shopTitle = 'Explore';
+  static const String shopSubtitle = 'Discover the JUVA menu.';
+  static const String navHome = 'Home';
+  static const String navExplore = 'Explore';
+  static const String navOrders = 'Orders';
+  static const String navProfile = 'Profile';
+
+  // Orders tab
+  static const String ordersTitle = 'Orders';
+  static const String ordersSubtitle = 'Your JUVA visits, live and past.';
+  static const String ordersCurrent = 'CURRENT';
+  static const String ordersPast = 'PAST ORDERS';
+  static const String ordersStatusPlaced = 'Placed';
+  static const String ordersStatusPreparing = 'Preparing';
+  static const String ordersStatusReady = 'Ready';
+  static const String ordersStatusCompleted = 'Completed';
+  static const String ordersEmptyTitle = 'No orders yet';
+  static const String ordersEmptyHint =
+      'Your coffee runs will show up here. Start with something from the JUVA menu.';
+  static const String ordersEmptyCta = 'Explore the menu';
+  static const String dineInFabTooltip = 'Dine in · choose your café';
   static const String shopSearchHint = 'Search menu…';
 
   // Profile / Visit tab

@@ -107,108 +107,115 @@ class _SplashScreenState extends State<SplashScreen>
       body: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {
-          return DecoratedBox(
-            decoration: const BoxDecoration(gradient: AppColors.splashGradient),
+          // Full-screen, flat brand maroon (same as the native launch
+          // screen) so there is no visible box or colour jump.
+          return SizedBox.expand(
             child: Stack(
+              fit: StackFit.expand,
               alignment: Alignment.center,
               children: [
+                const ColoredBox(color: AppColors.brandPrimary),
                 // Soft warm glow behind the logo
-                Opacity(
-                  opacity: _glow.value * 0.55,
-                  child: Container(
-                    width: logoWidth * 1.6,
-                    height: logoWidth * 1.6,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          AppColors.cream.withValues(alpha: 0.22),
-                          AppColors.cream.withValues(alpha: 0.0),
-                        ],
+                Center(
+                  child: Opacity(
+                    opacity: _glow.value * 0.55,
+                    child: Container(
+                      width: logoWidth * 1.6,
+                      height: logoWidth * 1.6,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            AppColors.cream.withValues(alpha: 0.22),
+                            AppColors.cream.withValues(alpha: 0.0),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Rising steam above the wordmark
-                    SizedBox(
-                      width: logoWidth * 0.5,
-                      height: 56,
-                      child: CustomPaint(
-                        painter: _SteamPainter(
-                          progress: _steam.value,
-                          color: AppColors.cream,
+                Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Rising steam above the wordmark
+                      SizedBox(
+                        width: logoWidth * 0.5,
+                        height: 56,
+                        child: CustomPaint(
+                          painter: _SteamPainter(
+                            progress: _steam.value,
+                            color: AppColors.cream,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Opacity(
-                      opacity: _logoOpacity.value.clamp(0.0, 1.0),
-                      child: Transform.scale(
-                        scale: _logoScale.value,
-                        child: ShaderMask(
-                          blendMode: BlendMode.srcATop,
-                          shaderCallback: (rect) {
-                            final t = _shimmer.value;
-                            final dx = -1.5 + 3.0 * t;
-                            return LinearGradient(
-                              begin: Alignment(dx - 0.4, -0.3),
-                              end: Alignment(dx + 0.4, 0.3),
-                              colors: [
-                                AppColors.cream,
-                                t > 0 && t < 1
-                                    ? Colors.white
-                                    : AppColors.cream,
-                                AppColors.cream,
-                              ],
-                              stops: const [0.35, 0.5, 0.65],
-                            ).createShader(rect);
-                          },
-                          child: Image.asset(
-                            AppAssets.logo,
-                            width: logoWidth,
-                            fit: BoxFit.contain,
-                            color: AppColors.cream,
-                            colorBlendMode: BlendMode.srcIn,
-                            filterQuality: FilterQuality.high,
-                            errorBuilder: (_, __, ___) => Text(
-                              AppStrings.appName,
-                              style: TextStyle(
-                                color: AppColors.cream,
-                                fontSize: size.width * 0.14,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 2,
+                      const SizedBox(height: 8),
+                      Opacity(
+                        opacity: _logoOpacity.value.clamp(0.0, 1.0),
+                        child: Transform.scale(
+                          scale: _logoScale.value,
+                          child: ShaderMask(
+                            blendMode: BlendMode.srcATop,
+                            shaderCallback: (rect) {
+                              final t = _shimmer.value;
+                              final dx = -1.5 + 3.0 * t;
+                              return LinearGradient(
+                                begin: Alignment(dx - 0.4, -0.3),
+                                end: Alignment(dx + 0.4, 0.3),
+                                colors: [
+                                  AppColors.cream,
+                                  t > 0 && t < 1
+                                      ? Colors.white
+                                      : AppColors.cream,
+                                  AppColors.cream,
+                                ],
+                                stops: const [0.35, 0.5, 0.65],
+                              ).createShader(rect);
+                            },
+                            child: Image.asset(
+                              AppAssets.logo,
+                              width: logoWidth,
+                              fit: BoxFit.contain,
+                              color: AppColors.cream,
+                              colorBlendMode: BlendMode.srcIn,
+                              filterQuality: FilterQuality.high,
+                              errorBuilder: (_, __, ___) => Text(
+                                AppStrings.appName,
+                                style: TextStyle(
+                                  color: AppColors.cream,
+                                  fontSize: size.width * 0.14,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 2,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 18),
-                    Container(
-                      width: logoWidth * 0.32 * _lineWidth.value,
-                      height: 1.4,
-                      color: AppColors.cream.withValues(alpha: 0.7),
-                    ),
-                    const SizedBox(height: 14),
-                    Opacity(
-                      opacity: _taglineOpacity.value.clamp(0.0, 1.0),
-                      child: Transform.translate(
-                        offset: Offset(0, _taglineSlide.value),
-                        child: Text(
-                          _tagline,
-                          style: TextStyle(
-                            color: AppColors.cream.withValues(alpha: 0.92),
-                            fontSize: size.width >= 700 ? 18 : 15,
-                            fontWeight: FontWeight.w500,
-                            letterSpacing: 2.2,
+                      const SizedBox(height: 18),
+                      Container(
+                        width: logoWidth * 0.32 * _lineWidth.value,
+                        height: 1.4,
+                        color: AppColors.cream.withValues(alpha: 0.7),
+                      ),
+                      const SizedBox(height: 14),
+                      Opacity(
+                        opacity: _taglineOpacity.value.clamp(0.0, 1.0),
+                        child: Transform.translate(
+                          offset: Offset(0, _taglineSlide.value),
+                          child: Text(
+                            _tagline,
+                            style: TextStyle(
+                              color: AppColors.cream.withValues(alpha: 0.92),
+                              fontSize: size.width >= 700 ? 18 : 15,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 2.2,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

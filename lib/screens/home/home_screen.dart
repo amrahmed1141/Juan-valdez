@@ -15,8 +15,6 @@ import '../../data/mock/product_mock_data.dart';
 import '../../data/models/product_model.dart';
 import '../../data/models/product_details_args.dart';
 import '../../widgets/craving_section.dart';
-import '../../widgets/explore_category_item.dart';
-import '../../widgets/fulfillment_chip.dart';
 import '../../widgets/order_tracking_card.dart';
 import '../../widgets/picked_for_you_card.dart';
 import '../../widgets/reward_progress_card.dart';
@@ -58,8 +56,6 @@ class HomeScreen extends StatelessWidget {
                         const _HomeHeader(),
                         const SizedBox(height: 16),
                         const _ModernSearchBar(),
-                        const SizedBox(height: 12),
-                        const FulfillmentChip(),
                         const SizedBox(height: 12),
                         const _DineInCheckInCard(),
                         const SizedBox(height: 16),
@@ -167,37 +163,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
-                // 4) Explore — colored section wash
-                SliverToBoxAdapter(
-                  child: SectionReveal(
-                    delay: const Duration(milliseconds: 220),
-                    child: _ColoredSection(
-                      color: AppColors.exploreSection,
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontal,
-                          22,
-                          horizontal,
-                          22,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              AppStrings.explore,
-                              style: AppTheme.sectionHeader.copyWith(
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            const _ExploreStrip(),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -290,7 +255,7 @@ class _HomeHeader extends StatelessWidget {
         const SizedBox(width: 10),
         GestureDetector(
           onTap: () {
-            context.read<HomeCubit>().setNavIndex(2);
+            context.read<HomeCubit>().setNavIndex(3);
           },
           child: Container(
             width: 44,
@@ -524,61 +489,6 @@ class _ColoredSection extends StatelessWidget {
       width: double.infinity,
       color: color,
       child: child,
-    );
-  }
-}
-
-class _ExploreStrip extends StatefulWidget {
-  const _ExploreStrip();
-
-  @override
-  State<_ExploreStrip> createState() => _ExploreStripState();
-}
-
-class _ExploreStripState extends State<_ExploreStrip> {
-  late final ScrollController _controller;
-  double _offset = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = ScrollController()
-      ..addListener(() {
-        setState(() => _offset = _controller.offset);
-      });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 142,
-      child: ListView.separated(
-        controller: _controller,
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemCount: ProductMockData.exploreCategories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 14),
-        itemBuilder: (context, index) {
-          final item = ProductMockData.exploreCategories[index];
-          return ExploreCategoryItem(
-            imagePath: item.imagePath,
-            label: item.label,
-            index: index,
-            scrollOffset: _offset,
-            onTap: () {
-              final cubit = context.read<HomeCubit>();
-              cubit.selectCategory(item.label);
-              cubit.revealFullMenu();
-            },
-          );
-        },
-      ),
     );
   }
 }
